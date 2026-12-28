@@ -90,7 +90,8 @@ class _CollectPageState extends State<CollectPage> with KazumiDialogOwner {
       bangumiEnabled: GStorage.getSetting(SettingsKeys.bangumiSyncEnable),
     );
     await dialogs.run((task) async {
-      final destination = await task.show<CollectSyncDestination>(
+      // Only the settings entries close the dialog with a result.
+      await task.show<bool>(
         builder: (_) => CollectSyncDialog(
           plan: plan,
           priority: BangumiSyncPriority.fromValue(
@@ -99,10 +100,7 @@ class _CollectPageState extends State<CollectPage> with KazumiDialogOwner {
           onSync: _syncStep,
         ),
       );
-      task.withContext((context) => context.pushNamed(switch (destination) {
-            CollectSyncDestination.webDavSettings => '/settings/webdav/',
-            CollectSyncDestination.bangumiSettings => '/settings/bangumi/',
-          }));
+      task.withContext((context) => context.pushNamed('/settings/sync'));
     }, errorMessage: '同步未完成，请稍后重试');
   }
 
@@ -114,10 +112,9 @@ class _CollectPageState extends State<CollectPage> with KazumiDialogOwner {
         toolbarHeight: 72,
         title: Text(
           '追番',
-          style: Theme.of(context)
-              .textTheme
-              .headlineSmall
-              ?.copyWith(fontWeight: FontWeight.w700),
+          style: Theme.of(
+            context,
+          ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
         ),
         actions: [
           Padding(
@@ -129,8 +126,9 @@ class _CollectPageState extends State<CollectPage> with KazumiDialogOwner {
                   onPressed: _syncDialogOpen || _pendingIds.isNotEmpty ? null : _sync),
                 child: StateActionButton.tonal(
                 text: '同步',
-                onPressed:
-                    _syncDialogOpen || _pendingIds.isNotEmpty ? null : _sync,
+                onPressed: _syncDialogOpen || _pendingIds.isNotEmpty
+                    ? null
+                    : _sync,
                 icon: Icons.sync_rounded,
                 ),
               ),
@@ -142,16 +140,23 @@ class _CollectPageState extends State<CollectPage> with KazumiDialogOwner {
         top: false,
         bottom: false,
         child: Observer(
-          builder: (context) => CollectLibraryView(
-            entries: collectController.collectibles.toList(),
-            showRating: GStorage.getSetting(SettingsKeys.showRating),
-            layout: _layout,
-            onLayoutChanged: _changeLayout,
-            canEdit: (item) =>
-                !_syncDialogOpen && !_pendingIds.contains(item.id),
-            onOpen: (item) => context.pushNamed('/info/', arguments: item),
-            onChangeType: (item, type) => unawaited(_changeType(item, type)),
-          ),
+          builder: (context) {
+            final showRating = GStorage.getSetting(SettingsKeys.showRating);
+            final ratings = showRating
+                ? collectController.ratingLabels
+                : const <int, String?>{};
+            return CollectLibraryView(
+              entries: collectController.collectibles.toList(),
+              ratingLabelOf: (item) => ratings[item.id],
+              showRating: showRating,
+              layout: _layout,
+              onLayoutChanged: _changeLayout,
+              canEdit: (item) =>
+                  !_syncDialogOpen && !_pendingIds.contains(item.id),
+              onOpen: (item) => context.pushNamed('/info/', arguments: item),
+              onChangeType: (item, type) => unawaited(_changeType(item, type)),
+            );
+          },
         ),
       ),
     );

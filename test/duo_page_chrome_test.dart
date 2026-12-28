@@ -136,13 +136,13 @@ void main() {
       MaterialApp(home: DownloadPage(controller: controller)),
     );
     await tester.pumpAndSettle();
-    expect(tester.getRect(find.byType(ListView)).right, 382);
-    for (final label in ['更多操作', '继续', '删除']) {
+    expect(tester.getRect(find.byType(CustomScrollView)).right, 382);
+    for (final label in ['下载设置', '继续下载']) {
       final control = find.byTooltip(label);
       expect(control.hitTestable(), findsOneWidget);
       expect(tester.getRect(control).right, lessThanOrEqualTo(382));
     }
-    await tester.tap(find.byTooltip('继续'));
+    await tester.tap(find.byTooltip('继续下载'));
     await tester.pumpAndSettle();
     expect(controller.resumes, 1);
     await finish(tester);
@@ -940,20 +940,13 @@ class _DownloadFixture implements DownloadController {
   }, DateTime(2026, 1, 1));
   int resumes = 0;
   @override
-  late final ObservableList<String> recordKeys = ObservableList.of([
-    record.key,
+  late final ObservableList<DownloadRecord> records = ObservableList.of([
+    record,
   ]);
   @override
   void refreshRecords() {}
   @override
-  DownloadRecord? getRecordSnapshot(String key) =>
-      recordKeys.contains(key) ? record : null;
-  @override
-  Future<void> retryDownload({
-    required int bangumiId,
-    required String pluginName,
-    required int episodeNumber,
-  }) async {
+  Future<void> toggleRecordDownloads(DownloadRecord record) async {
     resumes++;
   }
 

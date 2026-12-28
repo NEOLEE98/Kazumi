@@ -19,6 +19,11 @@ class SettingsPaneScope extends InheritedWidget {
     return context.dependOnInheritedWidgetOfExactType<SettingsPaneScope>();
   }
 
+  bool hasBackButton(BuildContext context) =>
+      !embedded ||
+      showBackButton ||
+      (ModalRoute.of(context)?.impliesAppBarDismissal ?? false);
+
   @override
   bool updateShouldNotify(SettingsPaneScope oldWidget) {
     return embedded != oldWidget.embedded ||
@@ -31,19 +36,13 @@ class SettingsDetailScaffold extends StatelessWidget {
   const SettingsDetailScaffold({
     super.key,
     required this.title,
-    required this.body,
-    this.actions,
     this.leading,
-    this.floatingActionButton,
-    this.bottomNavigationBar,
+    required this.body,
   });
 
   final Widget title;
-  final Widget body;
-  final List<Widget>? actions;
   final Widget? leading;
-  final Widget? floatingActionButton;
-  final Widget? bottomNavigationBar;
+  final Widget body;
 
   @override
   Widget build(BuildContext context) {
@@ -51,41 +50,31 @@ class SettingsDetailScaffold extends StatelessWidget {
     final PreferredSizeWidget appBar;
 
     if (scope != null && scope.embedded) {
-      final paneLeading =
-          leading ??
-          ((scope.showBackButton ||
-                  (ModalRoute.of(context)?.impliesAppBarDismissal ?? false))
-              ? BackButton(onPressed: scope.onBack)
-              : null);
-      appBar = DuoAppBar.adapt(AppBar(
-        backgroundColor: Colors.transparent,
-        scrolledUnderElevation: 0,
-        automaticallyImplyLeading: false,
-        toolbarHeight: 64,
-        titleSpacing: paneLeading == null
-            ? 24
-            : NavigationToolbar.kMiddleSpacing,
-        leading: paneLeading,
-        title: title,
-        titleTextStyle: Theme.of(context).textTheme.headlineSmall,
-        actions: actions,
-      ), onBack: leading == null ? scope.onBack : null);
+      appBar = DuoAppBar.adapt(
+        AppBar(
+          backgroundColor: Colors.transparent,
+          scrolledUnderElevation: 0,
+          automaticallyImplyLeading: false,
+          toolbarHeight: 64,
+          leading: leading ??
+              (scope.hasBackButton(context)
+                  ? BackButton(onPressed: scope.onBack)
+                  : null),
+          title: title,
+        ),
+        onBack: leading == null ? scope.onBack : null,
+      );
     } else {
       appBar = SysAppBar(
+        toolbarHeight: 64,
         title: title,
-        actions: actions,
-        leading:
-            leading ??
+        titleSpacing: scope == null ? null : 0,
+        leading: leading ??
             (scope == null ? null : BackButton(onPressed: scope.onBack)),
       );
     }
 
     // Keep routed panes opaque during transitions.
-    return Scaffold(
-      appBar: appBar,
-      body: body,
-      floatingActionButton: floatingActionButton,
-      bottomNavigationBar: bottomNavigationBar,
-    );
+    return Scaffold(appBar: appBar, body: body);
   }
 }

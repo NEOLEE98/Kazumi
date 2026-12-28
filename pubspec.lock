@@ -66,7 +66,7 @@ packages:
     source: hosted
     version: "1.0.5"
   archive:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: archive
       sha256: a96e8b390886ee8abb49b7bd3ac8df6f451c621619f52a26e815fdcf568959ff
@@ -371,15 +371,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.7.15"
-  desktop_webview_window:
-    dependency: "direct main"
-    description:
-      path: "."
-      ref: "8b0d1a625795f2ec679f844349e11f77249f41b0"
-      resolved-ref: "8b0d1a625795f2ec679f844349e11f77249f41b0"
-      url: "https://github.com/Predidit/linux_webview_window.git"
-    source: git
-    version: "0.2.4"
   dio:
     dependency: "direct main"
     description:
@@ -985,7 +976,7 @@ packages:
     source: hosted
     version: "0.12.20"
   material_color_utilities:
-    dependency: "direct main"
+    dependency: transitive
     description:
       name: material_color_utilities
       sha256: "9c337007e82b1889149c82ed242ed1cb24a66044e30979c44912381e9be4c48b"
@@ -1012,8 +1003,8 @@ packages:
     dependency: "direct main"
     description:
       path: media_kit
-      ref: f4b780d637c85c30edf5803ad2037b6b7300d86f
-      resolved-ref: f4b780d637c85c30edf5803ad2037b6b7300d86f
+      ref: "733f5d6b87fdec8773bd13b89225cbd54df2ccc3"
+      resolved-ref: "733f5d6b87fdec8773bd13b89225cbd54df2ccc3"
       url: "https://github.com/Predidit/media-kit.git"
     source: git
     version: "1.1.11"
@@ -1021,8 +1012,8 @@ packages:
     dependency: "direct main"
     description:
       path: media_kit_video
-      ref: f4b780d637c85c30edf5803ad2037b6b7300d86f
-      resolved-ref: f4b780d637c85c30edf5803ad2037b6b7300d86f
+      ref: "733f5d6b87fdec8773bd13b89225cbd54df2ccc3"
+      resolved-ref: "733f5d6b87fdec8773bd13b89225cbd54df2ccc3"
       url: "https://github.com/Predidit/media-kit.git"
     source: git
     version: "1.2.5"
@@ -1203,7 +1194,7 @@ packages:
     source: hosted
     version: "2.2.1"
   path_provider_platform_interface:
-    dependency: "direct dev"
+    dependency: "direct main"
     description:
       name: path_provider_platform_interface
       sha256: "88f5779f72ba699763fa3a3b06aa4bf6de76c8e5de842cf6f29e2e06476c2334"
@@ -1211,7 +1202,7 @@ packages:
     source: hosted
     version: "2.1.2"
   path_provider_windows:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: path_provider_windows
       sha256: bd6f00dbd873bfb70d0761682da2b3a2c2fccc2b9e84c495821639601d81afe7
@@ -1871,12 +1862,20 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.2.2"
+  webkit_webview:
+    dependency: "direct main"
+    description:
+      name: webkit_webview
+      sha256: fa3770813b55e984d3d68f6442a9b7356b2e621e9a00ea5c1d6128d1122c66e9
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.2"
   webview_windows:
     dependency: "direct main"
     description:
       path: "."
-      ref: "2b3306d2bfb9f22cbb328743b60e547cf50f0c3c"
-      resolved-ref: "2b3306d2bfb9f22cbb328743b60e547cf50f0c3c"
+      ref: "742668be8b0ff3c6990431d5cd89c4fd521b598c"
+      resolved-ref: "742668be8b0ff3c6990431d5cd89c4fd521b598c"
       url: "https://github.com/Predidit/flutter-webview-windows.git"
     source: git
     version: "0.4.0"
@@ -1946,4 +1945,4 @@ packages:
     version: "2.1.0"
 sdks:
   dart: ">=3.13.0-0 <4.0.0"
-  flutter: ">=3.50.1"
+  flutter: ">=3.50.4"

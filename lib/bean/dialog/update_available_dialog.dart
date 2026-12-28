@@ -70,6 +70,11 @@ class _UpdateAvailableDialogState extends State<UpdateAvailableDialog> {
             if (downloadInApp) ...[
               const SizedBox(height: 20),
               _buildDownloadOptions(),
+              if (_type.installsInPlace)
+                const Padding(
+                  padding: EdgeInsets.only(top: 8),
+                  child: Text('下载完成后，Kazumi 将自动更新并重新启动。'),
+                ),
             ],
             if (widget.onDisableAutoUpdateChanged != null) ...[
               const SizedBox(height: 8),
@@ -222,10 +227,8 @@ class _UpdateAvailableDialogState extends State<UpdateAvailableDialog> {
   Widget _buildDownloadOptions() {
     final types = widget.updateInfo.availableInstallationTypes;
     return SettingsSection(
-      margin: EdgeInsets.zero,
       tiles: [
         SettingsDropdownTile<UpdateDownloadSource>(
-          leading: Icons.cloud_download_rounded,
           title: const Text('下载源'),
           value: _source,
           options: {
@@ -236,7 +239,6 @@ class _UpdateAvailableDialogState extends State<UpdateAvailableDialog> {
         ),
         if (types.length > 1)
           SettingsDropdownTile<InstallationType>(
-            leading: Icons.inventory_2_rounded,
             title: const Text('安装类型'),
             value: _type,
             options: {for (final type in types) type: type.label},
