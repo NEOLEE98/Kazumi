@@ -44,6 +44,7 @@ class DuoAppBar extends StatelessWidget implements PreferredSizeWidget {
         title: original.title,
         leading: back == null ? leading : null,
         actions: original.actions,
+        bottom: original.bottom,
         toolbarHeight: original.toolbarHeight,
         backgroundColor: original.backgroundColor,
         titleSpacing: original.titleSpacing,
@@ -51,6 +52,7 @@ class DuoAppBar extends StatelessWidget implements PreferredSizeWidget {
         centerTitle: original.centerTitle ?? true,
         scrolledUnderElevation: 0,
         automaticallyImplyLeading: false,
+        notificationPredicate: original.notificationPredicate,
       ),
     );
   }

@@ -607,6 +607,10 @@ void main() {
   });
 
   testWidgets('non-Duo home header stretches during overscroll', (tester) async {
+    tester.view.physicalSize = const Size(400, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     DuoNavigation.resetForTesting();
     final controller = _NoNetworkPopularController();
     await tester.pumpWidget(
@@ -627,6 +631,42 @@ void main() {
     await tester.pumpAndSettle();
     await finish(tester);
   });
+
+  testWidgets(
+    'SysAppBar forwards bottom, titleSpacing, and automaticallyImplyLeading on Duo',
+    (tester) async {
+      final root = GlobalKey<NavigatorState>();
+      await tester.pumpWidget(
+        MaterialApp(
+          navigatorKey: root,
+          home: const Scaffold(body: SizedBox()),
+        ),
+      );
+      root.currentState!.push(
+        MaterialPageRoute<void>(
+          builder: (_) => const Scaffold(
+            appBar: SysAppBar(
+              automaticallyImplyLeading: false,
+              titleSpacing: 8,
+              title: Text('搜索'),
+              bottom: PreferredSize(
+                preferredSize: Size.fromHeight(48),
+                child: Text('筛选条'),
+              ),
+            ),
+            body: SizedBox(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('搜索').hitTestable(), findsOneWidget);
+      expect(find.text('筛选条').hitTestable(), findsOneWidget);
+      expect(tester.widget<AppBar>(find.byType(AppBar)).titleSpacing, 8);
+      expect(chrome()['leading'], isNull);
+      expect(chrome()['visible'], false);
+      await finish(tester);
+    },
+  );
 
   testWidgets(
     'home category dropdown stays in Flutter and opens the original menu',

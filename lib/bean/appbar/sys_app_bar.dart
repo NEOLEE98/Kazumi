@@ -17,6 +17,7 @@ class SysAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget? leading;
   final bool needTopOffset;
   final bool automaticallyImplyLeading;
+  final bool showWindowButton;
   final ScrollNotificationPredicate notificationPredicate;
 
   const SysAppBar({
@@ -30,6 +31,7 @@ class SysAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.leading,
     this.needTopOffset = true,
     this.automaticallyImplyLeading = true,
+    this.showWindowButton = true,
     this.notificationPredicate = defaultScrollNotificationPredicate,
   });
 
@@ -48,14 +50,21 @@ class SysAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     if (DuoAppBar.enabled) {
       return DuoAppBar.adapt(AppBar(
-        title: title, leading: leading, actions: actions,
-        toolbarHeight: toolbarHeight, backgroundColor: backgroundColor,
+        title: title,
+        leading: leading,
+        actions: actions,
+        bottom: bottom,
+        titleSpacing: titleSpacing,
+        automaticallyImplyLeading: automaticallyImplyLeading,
+        notificationPredicate: notificationPredicate,
+        toolbarHeight: toolbarHeight,
+        backgroundColor: backgroundColor,
       ));
     }
     final desktop = isDesktop();
     final appBarActions = <Widget>[...?actions];
     if (desktop) {
-      if (!DesktopWindowConfig.showWindowButton) {
+      if (showWindowButton && !DesktopWindowConfig.showWindowButton) {
         appBarActions.add(CloseButton(onPressed: () => windowManager.close()));
       }
       appBarActions.add(const SizedBox(width: 8));
